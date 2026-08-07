@@ -19,4 +19,9 @@ def timestamp(func):
     # [2026-08-06 11:02:53.417321] Running get_price
     # -> 100
     """
-    pass  # видали цей рядок і напиши свій код
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        print(f'[{datetime.datetime.now()}] Running {func.__name__}')
+        result = func(*args, **kwargs)
+        return result
+    return wrapper
