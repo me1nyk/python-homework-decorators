@@ -18,4 +18,12 @@ def track_visits(func):
     show_page()  # Page viewed 1 times
     show_page()  # Page viewed 2 times
     """
-    pass  # видали цей рядок і напиши свій код
+    N = 0
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        nonlocal N
+        N += 1
+        print(f'Page viewed {N} times')
+        result = func(*args, **kwargs)
+        return result
+    return wrapper
