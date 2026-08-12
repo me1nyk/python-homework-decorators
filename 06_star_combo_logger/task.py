@@ -22,4 +22,23 @@ def combo_logger(func):
     # multiply took 0.0000 seconds
     # -> 12
     """
-    pass  # видали цей рядок і напиши свій код
+    def wrapper(*args, **kwargs):
+
+        print(f"Called {func.__name__} with args={args}, kwargs={kwargs}")
+
+        start_time = time.perf_counter()
+        result = func(*args, **kwargs)
+        end_time = time.perf_counter()
+
+        print(f"result: {result}")
+        print(f"{func.__name__} took {end_time - start_time:.4f} seconds")
+        return result
+
+    return wrapper
+
+@combo_logger
+def multiply(a, b):
+        return a * b
+
+
+multiply(3, 4)

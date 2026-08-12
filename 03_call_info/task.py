@@ -17,4 +17,10 @@ def call_info(func):
     # Called add with args=(2, 3), kwargs={}
     # -> 5
     """
-    pass  # видали цей рядок і напиши свій код
+    def wrapper(*args, **kwargs):
+        
+        print(f"Called {func.__name__} with args = {args}, kwargs = {kwargs}")
+        result = func(*args, **kwargs)
+        return result
+    
+    return wrapper
