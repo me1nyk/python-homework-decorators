@@ -1,8 +1,6 @@
 import functools
 
-
-def round_result(func):
-    """
+"""
     Декоратор, який бере РЕЗУЛЬТАТ функції (число) і округлює його
     до 2 знаків після коми (round(result, 2)) перед тим, як повернути.
 
@@ -13,4 +11,9 @@ def round_result(func):
 
     divide(10, 3) -> 3.33
     """
-    pass  # видали цей рядок і напиши свій код
+def round_result(func):
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        result = func(*args, **kwargs)
+        return round(result, 2)
+    return wrapper
