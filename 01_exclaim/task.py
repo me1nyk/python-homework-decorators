@@ -12,4 +12,19 @@ def exclaim(func):
 
     get_message() -> "great job!!!"
     """
-    pass  # видали цей рядок і напиши свій код
+
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        result = func(*args, **kwargs)
+        return result + "!!!"
+
+    return wrapper
+
+
+# приклад
+@exclaim
+def get_message():
+    return "Hello"
+
+
+print(get_message())

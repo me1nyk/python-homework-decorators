@@ -15,4 +15,26 @@ def multi_counter(func):
     get_status() -> "OK (called 1 times)"
     get_status() -> "OK (called 2 times)"
     """
-    pass  # видали цей рядок і напиши свій код
+    count = 0
+
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        nonlocal count
+
+        count += 1
+
+        result = func(*args, **kwargs)
+
+        return f"{result} (called {count} times)"
+
+    return wrapper
+
+
+@multi_counter
+def get_status():
+    return "OK"
+
+
+print(get_status())
+print(get_status())
+print(get_status())
