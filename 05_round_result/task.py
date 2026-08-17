@@ -13,4 +13,18 @@ def round_result(func):
 
     divide(10, 3) -> 3.33
     """
-    pass  # видали цей рядок і напиши свій код
+
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        result = func(*args, **kwargs)
+        return round(result, 2)
+
+    return wrapper
+
+
+@round_result
+def divide(a, b):
+    return a / b
+
+
+print(divide(8, 3))
